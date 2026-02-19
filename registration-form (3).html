@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Um Al-Qura Islamic School — Student Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--gold:#c9a84c;--deep:#1a2744;--deep2:#243056;--cream:#faf7f0;--cream2:#f3ede0;--text:#2a2a2a;--muted:#6b7280;--border:#d4c99a;--success:#2d6a4f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+  .hdr{background:linear-gradient(135deg,var(--deep),var(--deep2));padding:36px 20px;text-align:center;position:relative;overflow:hidden}
+  .hdr::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a84c' stroke-width='0.3' opacity='0.15'%3E%3Cpolygon points='30,2 56,16 56,44 30,58 4,44 4,16'/%3E%3C/g%3E%3C/svg%3E") repeat;pointer-events:none}
+  .hdr-in{position:relative;z-index:1}
+  .emblem{width:68px;height:68px;border-radius:50%;border:3px solid var(--gold);background:rgba(201,168,76,.12);display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;box-shadow:0 0 28px rgba(201,168,76,.3)}
+  .sname{font-family:'Amiri',serif;font-size:clamp(22px,5vw,38px);color:#fff}.sname span{color:var(--gold)}
+  .ssub{color:rgba(255,255,255,.65);font-size:12px;margin-top:5px;letter-spacing:1px;text-transform:uppercase}
+  .gline{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px auto 0}
+  .wrap{max-width:800px;margin:0 auto;padding:36px 16px 80px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:22px;overflow:hidden;box-shadow:0 2px 10px rgba(26,39,68,.06)}
+  .ch{background:linear-gradient(90deg,var(--deep),var(--deep2));padding:13px 20px;display:flex;align-items:center;gap:10px}
+  .ch h2{font-family:'Amiri',serif;font-size:17px;color:#fff;font-weight:400}
+  .ch .bk{margin-left:auto;background:rgba(201,168,76,.25);color:#e8d08a;font-size:11px;padding:3px 9px;border-radius:20px}
+  .cb{padding:22px 20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+  .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+  @media(max-width:580px){.g3,.g2{grid-template-columns:1fr}}
+  .f{display:flex;flex-direction:column;gap:5px}
+  .f label{font-size:11px;font-weight:600;color:var(--deep);text-transform:uppercase;letter-spacing:.6px}
+  .f label .r{color:#c0392b;margin-left:2px}
+  .f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1.5px solid #ddd;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15);background:#fff}
+  .f textarea{resize:vertical;min-height:75px}
+  .gr{display:flex;gap:18px;margin-top:5px}
+  .go{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px}
+  .go input{accent-color:var(--gold);width:16px;height:16px}
+  .dv{height:1px;background:var(--border);margin:16px 0}
+  /* Upload zones */
+  .ugrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:18px}
+  @media(max-width:580px){.ugrid{grid-template-columns:1fr}}
+  .uz{border:2px dashed var(--border);border-radius:8px;padding:16px 12px;text-align:center;cursor:pointer;background:var(--cream);transition:all .2s;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:110px;justify-content:center}
+  .uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+  .uz:hover{border-color:var(--gold);background:#fdf8ee}
+  .uz.done{border-color:#10b981;background:#f0fdf4}
+  .uz .ui{font-size:26px;pointer-events:none}
+  .uz strong{font-size:13px;color:var(--deep);pointer-events:none}
+  .uz p{font-size:11px;color:var(--muted);pointer-events:none}
+  .ust{font-size:12px;font-weight:500;margin-top:4px;pointer-events:none;min-height:14px}
+  /* Checklist */
+  .cl{display:flex;flex-direction:column;gap:9px}
+  .ci{display:flex;align-items:center;gap:11px;padding:10px 14px;background:var(--cream2);border:1px solid var(--border);border-radius:7px}
+  .ci:hover{background:#ede7d0}
+  .cn{font-size:11px;font-weight:700;background:var(--deep);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .ci input[type=checkbox]{accent-color:var(--deep);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+  .ci label{font-size:13px;cursor:pointer;flex:1}
+  /* Fee */
+  .fee{background:#f0f4ff;border:1px solid #c5cfe8;border-radius:8px;padding:16px 18px;font-size:13px;line-height:1.75;color:#2c3e6b}
+  .fee h3{font-family:'Amiri',serif;font-size:16px;color:var(--deep);margin-bottom:10px}
+  .fee ol{padding-left:18px}.fee li{margin-bottom:7px}
+  .fee .sub{list-style:lower-alpha;padding-left:16px;margin-top:5px}
+  /* Agree */
+  .ag{background:#fff8e8;border:1.5px solid var(--gold);border-radius:8px;padding:14px 18px;display:flex;gap:13px;align-items:flex-start;margin-bottom:13px}
+  .ag input{accent-color:var(--gold);width:18px;height:18px;margin-top:2px;flex-shrink:0;cursor:pointer}
+  .ag label{font-size:13px;line-height:1.6;cursor:pointer}
+  /* Submit */
+  .sa{text-align:center;margin-top:28px}
+  .btn{background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;border:none;padding:15px 55px;font-family:'Amiri',serif;font-size:19px;border-radius:50px;cursor:pointer;letter-spacing:.5px;box-shadow:0 6px 22px rgba(26,39,68,.3);transition:all .2s;position:relative;overflow:hidden}
+  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 30px rgba(26,39,68,.4)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .btn .sh{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:sh 3s infinite}
+  @keyframes sh{to{left:200%}}
+  .snote{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+  /* Overlay */
+  #ov{display:none;position:fixed;inset:0;background:rgba(26,39,68,.85);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  #ov.on{display:flex}
+  .spin{width:52px;height:52px;border:4px solid rgba(201,168,76,.3);border-top-color:var(--gold);border-radius:50%;animation:spin .85s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #ov p{color:#fff;font-size:15px;text-align:center;max-width:300px;line-height:1.5}
+  /* Success */
+  #succ{display:none;text-align:center;padding:50px 20px}
+  .sbox{background:#d1fae5;border:1.5px solid #34d399;border-radius:12px;padding:36px;display:inline-block;max-width:500px;width:100%}
+  .sbox h2{font-family:'Amiri',serif;font-size:28px;color:var(--success);margin-bottom:10px}
+  .sbox p{color:#065f46;font-size:14px;line-height:1.7}
+  /* Error */
+  #errbox{display:none;background:#fee2e2;border:1px solid #f87171;border-radius:7px;padding:14px 16px;color:#991b1b;font-size:13px;margin-top:14px;line-height:1.6;text-align:left}
+</style>
+</head>
+<body>
+
+<div id="ov">
+  <div class="spin"></div>
+  <p id="ovtxt">Submitting…</p>
+</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="emblem">🕌</div>
+    <div class="sname">Um Al-<span>Qura</span> Islamic School</div>
+    <div class="ssub">Floor 4, 265 Yorkland Blvd · North York, ON M2J 5C7 · (416) 443-3557</div>
+    <div class="gline"></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div id="fw">
+
+<!-- ══ IMPORTANT: this form uses Netlify Forms for text + Apps Script for files ══ -->
+<form id="frm" name="student-registration" netlify netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="student-registration"/>
+  <input type="hidden" name="bot-field" style="display:none"/>
+  <!-- hidden fields to store file URLs after upload -->
+  <input type="hidden" name="file_birth_url"  id="h-birth"/>
+  <input type="hidden" name="file_report_url" id="h-report"/>
+  <input type="hidden" name="file_immun_url"  id="h-immun"/>
+  <input type="hidden" name="file_extra_url"  id="h-extra"/>
+
+  <!-- 1. Student -->
+  <div class="card">
+    <div class="ch"><span>👤</span><h2>Student Information</h2><span class="bk">Required</span></div>
+    <div class="cb">
+      <div class="g3">
+        <div class="f"><label>Last Name <span class="r">*</span></label><input name="last_name" required placeholder="Last name"/></div>
+        <div class="f"><label>First Name <span class="r">*</span></label><input name="first_name" required placeholder="First name"/></div>
+        <div class="f"><label>Middle Name</label><input name="middle_name" placeholder="Middle name"/></div>
+      </div>
+      <div class="dv"></div>
+      <div class="g3">
+        <div class="f">
+          <label>Grade <span class="r">*</span></label>
+          <select name="grade" required>
+            <option value="">Select grade</option>
+            <option>Junior Kindergarten</option><option>Senior Kindergarten</option>
+            <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+            <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+            <option>Grade 7</option><option>Grade 8</option>
+          </select>
+        </div>
+        <div class="f"><label>School Year <span class="r">*</span></label><input name="year" required placeholder="e.g. 2025–2026"/></div>
+        <div class="f">
+          <label>Gender <span class="r">*</span></label>
+          <div class="gr">
+            <label class="go"><input type="radio" name="gender" value="Male" required/> Male</label>
+            <label class="go"><input type="radio" name="gender" value="Female"/> Female</label>
+          </div>
+        </div>
+      </div>
+      <div class="dv"></div>
+      <div class="g3">
+        <div class="f"><label>Birth Year <span class="r">*</span></label><input type="number" name="dob_year" required placeholder="YYYY" min="2000" max="2025"/></div>
+        <div class="f">
+          <label>Birth Month <span class="r">*</span></label>
+          <select name="dob_month" required>
+            <option value="">Month</option>
+            <option>January</option><option>February</option><option>March</option><option>April</option>
+            <option>May</option><option>June</option><option>July</option><option>August</option>
+            <option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </div>
+        <div class="f"><label>Birth Day <span class="r">*</span></label><input type="number" name="dob_day" required placeholder="DD" min="1" max="31"/></div>
+      </div>
+      <div class="dv"></div>
+      <div class="g2">
+        <div class="f"><label>City & Country of Birth</label><input name="birth_place" placeholder="e.g. Cairo, Egypt"/></div>
+        <div class="f"><label>Language(s) at Home</label><input name="home_language" placeholder="e.g. Arabic, English"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Contact -->
+  <div class="card">
+    <div class="ch"><span>🏠</span><h2>Contact Information</h2></div>
+    <div class="cb">
+      <div class="f" style="margin-bottom:13px"><label>Home Address <span class="r">*</span></label><input name="home_address" required placeholder="Street address, city, postal code"/></div>
+      <div class="g2">
+        <div class="f"><label>Residence Phone</label><input type="tel" name="residence_phone" placeholder="(416) 000-0000"/></div>
+        <div class="f"><label>Parent Email</label><input type="email" name="parent_email" placeholder="parent@email.com"/></div>
+      </div>
+      <div class="dv"></div>
+      <div class="g2">
+        <div class="f"><label>Father's Name</label><input name="father_name" placeholder="Full name"/></div>
+        <div class="f"><label>Father's Phone</label><input type="tel" name="father_phone" placeholder="(416) 000-0000"/></div>
+      </div>
+      <div class="g2" style="margin-top:13px">
+        <div class="f"><label>Mother's Name</label><input name="mother_name" placeholder="Full name"/></div>
+        <div class="f"><label>Mother's Phone</label><input type="tel" name="mother_phone" placeholder="(416) 000-0000"/></div>
+      </div>
+      <div class="dv"></div>
+      <div class="f"><label>Guardian Name (if applicable)</label><input name="guardian_name" placeholder="Guardian's full name"/></div>
+    </div>
+  </div>
+
+  <!-- 3. Health -->
+  <div class="card">
+    <div class="ch"><span>🏫</span><h2>School & Health Information</h2></div>
+    <div class="cb">
+      <div class="f" style="margin-bottom:13px"><label>Present School (if applicable)</label><input name="present_school" placeholder="Current school name"/></div>
+      <div class="f" style="margin-bottom:13px"><label>Health / Physical / Learning Disabilities</label><textarea name="health_info" placeholder="Describe any conditions. Write 'None' if not applicable."></textarea></div>
+      <div class="f" style="max-width:300px"><label>Health Card (OHIP) #</label><input name="ohip" placeholder="OHIP number"/></div>
+    </div>
+  </div>
+
+  <!-- 4. Emergency -->
+  <div class="card">
+    <div class="ch"><span>🚨</span><h2>Emergency Contact</h2><span class="bk">Important</span></div>
+    <div class="cb">
+      <div class="g2">
+        <div class="f"><label>Contact Name <span class="r">*</span></label><input name="emergency_name" required placeholder="Full name"/></div>
+        <div class="f"><label>Business Phone</label><input type="tel" name="emergency_bus_phone" placeholder="(416) 000-0000"/></div>
+      </div>
+      <div class="dv"></div>
+      <div class="f" style="max-width:300px"><label>Home Phone</label><input type="tel" name="emergency_home_phone" placeholder="(416) 000-0000"/></div>
+    </div>
+  </div>
+
+  <!-- 5. Documents -->
+  <div class="card">
+    <div class="ch"><span>📎</span><h2>Document Uploads</h2><span class="bk">Saved to Google Drive</span></div>
+    <div class="cb">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Upload your documents below. Each file is saved to Google Drive. PDF, JPG or PNG — max 10MB each.</p>
+      <div class="ugrid">
+        <div class="f">
+          <label>Birth Certificate</label>
+          <div class="uz" id="z-birth">
+            <input type="file" id="f-birth" accept=".pdf,.jpg,.jpeg,.png"/>
+            <div class="ui">📄</div><strong>Click to upload</strong><p>PDF, JPG or PNG</p>
+            <div class="ust" id="s-birth"></div>
+          </div>
+        </div>
+        <div class="f">
+          <label>Latest Report Card</label>
+          <div class="uz" id="z-report">
+            <input type="file" id="f-report" accept=".pdf,.jpg,.jpeg,.png"/>
+            <div class="ui">📋</div><strong>Click to upload</strong><p>If applicable</p>
+            <div class="ust" id="s-report"></div>
+          </div>
+        </div>
+        <div class="f">
+          <label>Immunization Record</label>
+          <div class="uz" id="z-immun">
+            <input type="file" id="f-immun" accept=".pdf,.jpg,.jpeg,.png"/>
+            <div class="ui">💉</div><strong>Click to upload</strong><p>PDF, JPG or PNG</p>
+            <div class="ust" id="s-immun"></div>
+          </div>
+        </div>
+        <div class="f">
+          <label>Additional Documents</label>
+          <div class="uz" id="z-extra">
+            <input type="file" id="f-extra" accept=".pdf,.jpg,.jpeg,.png"/>
+            <div class="ui">📁</div><strong>Click to upload</strong><p>Any other files</p>
+            <div class="ust" id="s-extra"></div>
+          </div>
+        </div>
+      </div>
+      <p style="font-weight:600;font-size:12px;color:var(--deep);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Confirm what you are submitting:</p>
+      <div class="cl">
+        <div class="ci"><span class="cn">1</span><input type="checkbox" id="c1" name="check_birth" value="Yes"/><label for="c1">Copy of the Birth Certificate</label></div>
+        <div class="ci"><span class="cn">2</span><input type="checkbox" id="c2" name="check_report" value="Yes"/><label for="c2">Copy of Latest Report Card (if applicable)</label></div>
+        <div class="ci"><span class="cn">3</span><input type="checkbox" id="c3" name="check_immun" value="Yes"/><label for="c3">Copy of Immunization Record</label></div>
+        <div class="ci"><span class="cn">4</span><input type="checkbox" id="c4" name="check_cheques" value="Yes"/><label for="c4">Eight post-dated cheques (October to May)</label></div>
+        <div class="ci"><span class="cn">5</span><input type="checkbox" id="c5" name="check_fee" value="Yes"/><label for="c5">Registration fee <strong>$550.00</strong> (non-refundable)</label></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Fee Policy -->
+  <div class="card">
+    <div class="ch"><span>📜</span><h2>Fee Policy</h2></div>
+    <div class="cb">
+      <div class="fee">
+        <h3>Um Al-Qura Islamic School — Fee Policy</h3>
+        <p><strong>Registration Fee:</strong> $550 per application, payable at registration. Non-refundable. Required to secure the seat.</p><br/>
+        <p><strong>Notes on Fees and Notice of Withdrawal:</strong></p>
+        <ol>
+          <li>Tuition fees must be paid on the first day of each term.</li>
+          <li>Fees must be paid in full regardless of holidays or vacations (PA day, March Break, December holiday).</li>
+          <li>First and last month must be paid at time of starting. Withdrawing before 8th month — last month's fee is used. After 8th month — full year including May must be paid.</li>
+          <li>Fees do not include books, uniforms, transport, extra-curricular activities, or school trips.</li>
+          <li>Full month's written notice required for withdrawal or that month's fees are forfeited.</li>
+          <li>Report cards and transfer certificates not issued until account is settled in full.</li>
+          <li>Withdrawal fees:
+            <ol class="sub">
+              <li>Two weeks or less — one month's fees charged.</li>
+              <li>Between two weeks and one month — two months' fees charged.</li>
+              <li>Day 1–14 — full school fee and transportation required.</li>
+              <li>Travelling during academic year — full fees apply.</li>
+              <li>Fees due at start of month; last day to pay is the 5th.</li>
+            </ol>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Agreement -->
+  <div class="card">
+    <div class="ch"><span>✍️</span><h2>Parent / Guardian Agreement</h2></div>
+    <div class="cb">
+      <div class="ag">
+        <input type="checkbox" id="ag1" required/>
+        <label for="ag1"><strong>I understand and agree to the fee policy</strong> above, including all tuition, registration, and withdrawal terms. <span class="r">*</span></label>
+      </div>
+      <div class="ag">
+        <input type="checkbox" id="ag2" required/>
+        <label for="ag2"><strong>I certify that all information provided is accurate and complete</strong> to the best of my knowledge. <span class="r">*</span></label>
+      </div>
+      <div class="dv"></div>
+      <div class="g2">
+        <div class="f"><label>Name of Parent / Guardian <span class="r">*</span></label><input name="guardian_sig_name" required placeholder="Full printed name"/></div>
+        <div class="f"><label>Date <span class="r">*</span></label><input type="date" name="signature_date" required/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="sa">
+    <button type="submit" class="btn" id="sbtn">
+      <span class="sh"></span>
+      Submit Registration
+    </button>
+    <p class="snote">📁 Files saved to Google Drive &nbsp;·&nbsp; 📧 School office notified by email</p>
+    <div id="errbox"></div>
+  </div>
+
+</form>
+</div>
+
+<!-- Success screen -->
+<div id="succ">
+  <div class="sbox">
+    <div style="font-size:56px;margin-bottom:14px">✅</div>
+    <h2>Registration Submitted!</h2>
+    <p id="sdet" style="font-weight:600;margin-bottom:10px"></p>
+    <p>Your documents have been saved and the school office has been notified.</p>
+    <p style="margin-top:10px;font-size:12px;color:#6b7280">The office will contact you shortly to confirm your registration.</p>
+  </div>
+</div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// YOUR APPS SCRIPT URL — already set
+// ════════════════════════════════════════════
+const SCRIPT = 'https://script.google.com/macros/s/AKfycbxFOhH13u7k5iJxrmPkQn7Ho9RtkFHPr4wDwRiMODLu87-tI-reNm-GlJF30-NDxARg/exec';
+
+// Set today's date
+document.querySelector('[name="signature_date"]').value = new Date().toISOString().split('T')[0];
+
+// File store
+const uploads = {birth:null, report:null, immun:null, extra:null};
+const MAX = 10*1024*1024;
+
+// Wire file inputs
+[['f-birth','z-birth','s-birth','birth'],
+ ['f-report','z-report','s-report','report'],
+ ['f-immun','z-immun','s-immun','immun'],
+ ['f-extra','z-extra','s-extra','extra']
+].forEach(([fid,zid,sid,key])=>{
+  document.getElementById(fid).addEventListener('change',function(){
+    const file=this.files[0], zone=document.getElementById(zid), stat=document.getElementById(sid);
+    if(!file) return;
+    if(file.size>MAX){ stat.innerHTML='<span style="color:#b91c1c">⚠ Max 10MB</span>'; return; }
+    uploads[key]=file;
+    zone.className='uz done';
+    stat.innerHTML=`<span style="color:#059669">✓ ${file.name}</span>`;
+  });
+});
+
+function toB64(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onload=()=>res(r.result.split(',')[1]);
+    r.onerror=()=>rej(new Error('Could not read file'));
+    r.readAsDataURL(file);
+  });
+}
+
+function ov(txt){ document.getElementById('ov').classList.add('on'); document.getElementById('ovtxt').textContent=txt; }
+function offov(){ document.getElementById('ov').classList.remove('on'); }
+function err(msg){ const e=document.getElementById('errbox'); e.style.display='block'; e.innerHTML='⚠️ '+msg; e.scrollIntoView({behavior:'smooth',block:'center'}); }
+
+function getFields(form){
+  const d={};
+  new FormData(form).forEach((v,k)=>{ if(k!=='bot-field') d[k]=v; });
+  return d;
+}
+
+document.getElementById('frm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  if(!document.getElementById('ag1').checked||!document.getElementById('ag2').checked){
+    err('Please tick both agreement boxes before submitting.'); return;
+  }
+
+  document.getElementById('sbtn').disabled=true;
+  document.getElementById('errbox').style.display='none';
+
+  try {
+    // Step 1: encode files
+    ov('Reading your documents…');
+    const fileData={};
+    for(const [key,file] of Object.entries(uploads)){
+      if(file){ fileData[key]={name:file.name, type:file.type, data:await toB64(file)}; }
+    }
+
+    // Step 2: send everything to Apps Script
+    ov('Saving to Google Drive and notifying school…');
+
+    const fd = getFields(this);
+
+    const resp = await fetch(SCRIPT, {
+      method:'POST',
+      body: JSON.stringify({formData:fd, files:fileData}),
+      headers:{'Content-Type':'text/plain'}
+    });
+
+    let result;
+    try { result = await resp.json(); }
+    catch(je) { throw new Error('Server did not respond correctly. Check Apps Script is deployed and authorized.'); }
+
+    if(!result.success) throw new Error(result.error||'Unknown error from server.');
+
+    // Success!
+    offov();
+    document.getElementById('sdet').textContent=`${fd.first_name} ${fd.last_name} · ${fd.grade} · ${fd.year}`;
+    document.getElementById('fw').style.display='none';
+    document.getElementById('succ').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+
+  } catch(ex){
+    offov();
+    document.getElementById('sbtn').disabled=false;
+    err(`Submission failed: ${ex.message}`);
+    console.error('Submit error:', ex);
+  }
+});
+</script>
+</body>
+</html>
